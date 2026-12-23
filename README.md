@@ -1,41 +1,42 @@
-<!-- ABOUT THE PROJECT -->
-## Tabular Data Generator
+<div align="center">
 
-Tabular data generator model based on the integration of Gaussian Mixture model and Variational Autoencoders. 
+# VAE-BGM Tabular Data Generator
 
-This repository provides:
-* Necessary scripts to train the generator and the state-of-the-art model CTGAN using [SDV](https://github.com/sdv-dev/SDV) package.
-* Preprocessing for Adult, METABRIC and STD.
-* Validation techniques: RF, SDV technique and utility validation (classification or survival analysis [Coxph](https://github.com/havakv/pycox)).
-* Saved evaluation summaries for the three datasets in the paper.
+**Latent-space mixture modeling**
 
-For more details, see full paper [here](https://ieeexplore.ieee.org/document/10715230).
+[![Paper](https://img.shields.io/badge/Paper-2024-24476e)](https://doi.org/10.23919/EUSIPCO63174.2024.10715230) [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-218653)](LICENSE)
 
+<img src="docs/overview.svg" alt="VAE-BGM Tabular Data Generator: conceptual workflow of the published method" width="100%">
 
-<!-- GETTING STARTED -->
-## Getting Started
-Follow these simple steps to make this project work on your local machine.
+[Paper](https://doi.org/10.23919/EUSIPCO63174.2024.10715230) · [Getting started](#getting-started) · [Data and reproducibility](#data-and-reproducibility) · [Citation](#citation)
 
-### Prerequisites
-You should have the following installed on your machine:
+</div>
 
-* Python 3.11 (the original paper environment used Python 3.8)
-* Windows or Linux
-* Packages in requirements.txt
-  ```sh
-  pip install -r requirements.txt
-  ```
+## Overview
 
-### Installation
+A tabular data generator that fits a Bayesian Gaussian mixture model to the learned latent space of a variational autoencoder, then decodes samples from that mixture. The study compares generative quality and utility with alternative models on mixed-type tabular data.
 
-Download the repo manually (as a .zip file) or clone it using Git.
-   ```sh
-   git clone https://github.com/Patricia-A-Apellaniz/vae-bgm_data_generator
-   ```
+### What's included
 
+- VAE-BGM and VAE-Gauss training and CTGAN baseline.
+- Prepared Adult, METABRIC and STD workflows.
+- Saved evaluation summaries and reproducibility instructions for the original paper.
 
-<!-- USAGE EXAMPLES -->
-## Usage
+## Getting started
+
+The original/current documented Python environment is **3.11** (original paper: Python 3.8). Windows or Linux.
+
+```bash
+git clone https://github.com/Patricia-A-Apellaniz/vae-bgm_data_generator.git
+cd vae-bgm_data_generator
+python -m venv .venv
+source .venv/bin/activate  # Linux/macOS; on Windows use .venv\\Scripts\\activate
+python -m pip install -r requirements.txt
+```
+
+The current environment described by the project uses Python 3.11; the paper used Python 3.8. The requirements file preserves existing pins and unpinned entries. Check the installed environment before retraining. The commands below document the workflow; they are not a claim that the current environment has been independently tested.
+
+## Running the experiments
 
 ### Show the manuscript results
 
@@ -83,40 +84,37 @@ to train and evaluate CTGAN using the prepared data. CTGAN writes to
 The manuscript summaries are included in Git. Run outputs such as weights,
 synthetic datasets and figures are generated locally.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Data and reproducibility
 
+Benchmarks include [Adult (UCI)](https://archive.ics.uci.edu/dataset/2/adult), METABRIC, and STD. For the latter two consult the paper's references and original survival dataset providers; [PyCox](https://github.com/havakv/pycox) provides access to METABRIC. Review the preprocessing routines and source-specific terms.
 
+- Cite the original data providers as well as the publication. Public availability is not a blanket right to redistribute data or pretrained artifacts.
+- Dataset-specific licenses, consent conditions and access restrictions remain applicable. The repository software license does not override them.
+- Keep experiment configurations, random seeds, package versions and the Git commit used for a run (e.g. `git rev-parse HEAD`). Save the installed environment with `python -m pip freeze` after confirming the scripts work.
+- No paper-specific Git tag or archival software DOI has been established by this documentation update; cite the publication DOI and record the precise Git commit used. Existing saved models and results are provided where available. Treat regeneration and comparison against the published results as separate verification steps.
 
-<!-- LICENSE -->
+This generator is also used in [federated synthesis experiments](https://github.com/Patricia-A-Apellaniz/fed_vae).
+
+## Citation
+
+Patricia A. Apellániz, Juan Parras, Santiago Zazo (2024). *An Improved Tabular Data Generator with VAE-GMM Integration.* 2024 32nd European Signal Processing Conference (EUSIPCO). [DOI: 10.23919/EUSIPCO63174.2024.10715230](https://doi.org/10.23919/EUSIPCO63174.2024.10715230).
+
+```bibtex
+@inproceedings{apellaniz2024vaebgmdatagenerator,
+  title = {An Improved Tabular Data Generator with VAE-GMM Integration},
+  author = {Apellániz, Patricia A. and Parras, Juan and Zazo, Santiago},
+  booktitle = {2024 32nd European Signal Processing Conference (EUSIPCO)},
+  year = {2024},
+  doi = {10.23919/EUSIPCO63174.2024.10715230}
+}
+```
+
+Machine-readable citation metadata: [CITATION.cff](CITATION.cff).
 
 ## License
 
+The repository's original software is distributed under the [MIT License](LICENSE), subject to any separate terms governing third-party materials.
 
-Distributed under the MIT License. See `LICENSE` for more information.
-
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- CONTACT -->
 ## Contact
 
-Patricia A. Apellaniz - patricia.alonsod@upm.es
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-[//]: # (<!-- ACKNOWLEDGMENTS -->)
-
-[//]: # (## Acknowledgments)
-
-[//]: # ()
-[//]: # (* []&#40;&#41;)
-
-[//]: # (* []&#40;&#41;)
-
-[//]: # (* []&#40;&#41;)
-
-[//]: # (<p align="right">&#40;<a href="#readme-top">back to top</a>&#41;</p>)
-
+Patricia A. Apellániz · [Research website](https://patricia-a-apellaniz.github.io/) · [patricia.alonsod@upm.es](mailto:patricia.alonsod@upm.es)
