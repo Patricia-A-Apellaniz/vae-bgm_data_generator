@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated publication."
+title: "VAE-BGM Tabular Data Generator"
+type: software
+authors:
+  - family-names: "Apellániz"
+    given-names: "Patricia A."
+repository-code: https://github.com/Patricia-A-Apellaniz/vae-bgm_data_generator
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "An Improved Tabular Data Generator with VAE-GMM Integration"
+  authors:
+    - family-names: "Apellániz"
+      given-names: "Patricia A."
+    - family-names: "Parras"
+      given-names: "Juan"
+    - family-names: "Zazo"
+      given-names: "Santiago"
+  collection-title: "2024 32nd European Signal Processing Conference (EUSIPCO)"
+  year: 2024
+  doi: 10.23919/EUSIPCO63174.2024.10715230
